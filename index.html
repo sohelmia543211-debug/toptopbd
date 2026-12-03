@@ -19,7 +19,7 @@
       --danger-border: #f5b7b1;
       --success: #156747;
       --success-bg: #e3f5ec;
-      --success-border: #8ad4b0;
+      --success-border: #6ec49a;
       --warning-bg: #fff9e6;
       --warning-border: #f0c965;
     }
@@ -257,9 +257,9 @@
     }
 
     @keyframes pulse {
-      0% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(0.85); }
-      100% { opacity: 1; transform: scale(1); }
+      0% { opacity: 1; }
+      50% { opacity: 0.35; }
+      100% { opacity: 1; }
     }
 
     .checkbox-group {
@@ -294,7 +294,7 @@
 
     button.btn-submit {
       width: 100%;
-      min-height: 48px;
+      min-height: 50px;
       padding: 13px 18px;
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #ffffff;
@@ -303,16 +303,101 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.2s ease;
-    }
-
-    button.btn-submit:hover:not(:disabled) {
-      opacity: 0.95;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
 
     button.btn-submit:disabled {
-      opacity: 0.6;
+      opacity: 0.8;
       cursor: not-allowed;
+    }
+
+    /* স্থির ঘুরতে থাকা স্পিনার */
+    .btn-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      display: none;
+      animation: spin 0.8s linear infinite;
+    }
+
+    button.btn-submit.loading .btn-spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* সাবমিট চলার সময় নিচে ঘূর্ণায়মান লোডিং বক্স */
+    .loading-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #eef6f3;
+      border: 1.5px solid #9bc7b8;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .banner-spinner {
+      width: 22px;
+      height: 22px;
+      border: 3px solid rgba(20, 83, 66, 0.22);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: spin 0.85s linear infinite;
+    }
+
+    /* বড় করে SUBMIT SUCCESS দেখানোর কার্ড */
+    .success-showcase {
+      display: none;
+      margin-top: 16px;
+      padding: 20px 18px;
+      border-radius: 16px;
+      background: var(--success-bg);
+      border: 2px solid var(--success-border);
+      color: var(--success);
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(21, 103, 71, 0.12);
+    }
+
+    .success-big-text {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .success-sub-text {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #124d36;
+    }
+
+    .error-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      word-break: break-word;
     }
 
     .notice {
@@ -386,26 +471,6 @@
       font-weight: 700;
     }
 
-    .alert-box {
-      display: none;
-      margin-top: 14px;
-      padding: 14px 15px;
-      border-radius: 12px;
-      background: var(--success-bg);
-      border: 1.5px solid var(--success-border);
-      color: var(--success);
-      font-weight: 700;
-      font-size: 0.94rem;
-      line-height: 1.55;
-      word-break: break-word;
-    }
-
-    .alert-box.error {
-      background: var(--danger-bg);
-      border: 1.5px solid var(--danger-border);
-      color: var(--danger);
-    }
-
     footer {
       text-align: center;
       color: var(--muted);
@@ -441,6 +506,9 @@
       }
       textarea {
         min-height: 170px;
+      }
+      .success-big-text {
+        font-size: 1.4rem;
       }
       .story-item {
         padding: 13px;
@@ -538,8 +606,25 @@
             </label>
           </div>
 
-          <button type="submit" class="btn-submit" id="submitBtn">সমস্যা জমা দিন</button>
-          <div class="alert-box" id="formMessage" role="alert"></div>
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span class="btn-spinner" id="btnSpinner"></span>
+            <span id="submitBtnText">সমস্যা জমা দিন</span>
+          </button>
+
+          <!-- সাবমিট চলাকালীন ঘুরতে থাকা অবস্থা -->
+          <div class="loading-banner" id="loadingBanner" aria-live="polite">
+            <span class="banner-spinner"></span>
+            <span id="loadingText">তথ্য জমা দেওয়া হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</span>
+          </div>
+
+          <!-- জমা শেষ হলে বড় করে SUBMIT SUCCESS দেখানোর বক্স -->
+          <div class="success-showcase" id="successShowcase" role="status" aria-live="polite">
+            <div class="success-big-text">✓ SUBMIT SUCCESS</div>
+            <div class="success-sub-text" id="successSubText">আপনার সমস্যা সফলভাবে জমা হয়েছে।</div>
+          </div>
+
+          <!-- কোনো সমস্যা হলে এরর মেসেজ -->
+          <div class="error-banner" id="errorBanner" role="alert"></div>
         </form>
 
         <div class="notice">
@@ -592,7 +677,12 @@
 
     const form = document.getElementById("problemForm");
     const submitBtn = document.getElementById("submitBtn");
-    const msgBox = document.getElementById("formMessage");
+    const submitBtnText = document.getElementById("submitBtnText");
+    const loadingBanner = document.getElementById("loadingBanner");
+    const loadingText = document.getElementById("loadingText");
+    const successShowcase = document.getElementById("successShowcase");
+    const successSubText = document.getElementById("successSubText");
+    const errorBanner = document.getElementById("errorBanner");
     const detailsTextarea = document.getElementById("details");
 
     function autoGrowTextarea() {
@@ -721,7 +811,7 @@
           }
         }, 1000);
       } catch (err) {
-        showMessage("মাইক্রোফোন চালু করা যায়নি: " + (err && err.message ? err.message : "ব্রাউজারে মাইক্রোফোনের অনুমতি দিন অথবা নিচে লিখে জানান।"), true);
+        showError("মাইক্রোফোন চালু করা যায়নি: " + (err && err.message ? err.message : "ব্রাউজারে মাইক্রোফোনের অনুমতি দিন অথবা নিচে লিখে জানান।"));
       }
     });
 
@@ -735,11 +825,40 @@
       resetVoiceState();
     });
 
-    function showMessage(text, isError = false) {
-      msgBox.textContent = text;
-      msgBox.className = isError ? "alert-box error" : "alert-box";
-      msgBox.style.display = "block";
-      msgBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    function clearStatusBoxes() {
+      loadingBanner.style.display = "none";
+      successShowcase.style.display = "none";
+      errorBanner.style.display = "none";
+    }
+
+    function showLoading(text) {
+      clearStatusBoxes();
+      loadingText.textContent = text;
+      loadingBanner.style.display = "flex";
+      submitBtn.disabled = true;
+      submitBtn.classList.add("loading");
+      submitBtnText.textContent = "জমা হচ্ছে...";
+    }
+
+    function hideLoading() {
+      loadingBanner.style.display = "none";
+      submitBtn.disabled = false;
+      submitBtn.classList.remove("loading");
+      submitBtnText.textContent = "সমস্যা জমা দিন";
+    }
+
+    function showSuccess(subText) {
+      clearStatusBoxes();
+      successSubText.textContent = subText;
+      successShowcase.style.display = "block";
+      successShowcase.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function showError(text) {
+      clearStatusBoxes();
+      errorBanner.textContent = text;
+      errorBanner.style.display = "block";
+      errorBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     async function uploadVoiceToSupabase(blob) {
@@ -771,7 +890,7 @@
 
     async function saveToSupabase(payload) {
       if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-        return { mode: "local" };
+        throw new Error("Supabase URL বা Key বসানো হয়নি।");
       }
 
       const response = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
@@ -790,27 +909,26 @@
         throw new Error("ডাটাবেজে জমা হয়নি: " + (errText || `HTTP ${response.status}`));
       }
 
-      return { mode: "supabase" };
+      return true;
     }
 
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
-      msgBox.style.display = "none";
+      clearStatusBoxes();
 
       if (mediaRecorder && mediaRecorder.state === "recording") {
-        showMessage("আগে ভয়েস রেকর্ড বন্ধ করুন, তারপর জমা দিন।", true);
+        showError("আগে ভয়েস রেকর্ড বন্ধ করুন, তারপর জমা দিন।");
         return;
       }
 
       const detailsText = detailsTextarea.value.trim();
 
       if (!detailsText && !recordedBlob) {
-        showMessage("দয়া করে সমস্যার বিবরণ লিখুন অথবা মুখে ভয়েস রেকর্ড করুন—যেকোনো একটি আবশ্যক।", true);
+        showError("দয়া করে সমস্যার বিবরণ লিখুন অথবা মুখে ভয়েস রেকর্ড করুন—যেকোনো একটি আবশ্যক।");
         return;
       }
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = recordedBlob ? "ভয়েস ও তথ্য জমা দেওয়া হচ্ছে..." : "তথ্য জমা দেওয়া হচ্ছে...";
+      showLoading(recordedBlob ? "ভয়েস ও তথ্য জমা দেওয়া হচ্ছে..." : "আপনার তথ্য জমা দেওয়া হচ্ছে...");
 
       try {
         let voiceUrl = "";
@@ -829,23 +947,18 @@
           call_and_social_share_consent: document.getElementById("sharePermission").checked,
         };
 
-        const result = await saveToSupabase(newEntry);
+        await saveToSupabase(newEntry);
 
         form.reset();
         resetVoiceState();
         autoGrowTextarea();
+        hideLoading();
 
-        if (result.mode === "supabase") {
-          const voiceNote = voiceUrl ? " (ভয়েসসহ)" : "";
-          showMessage(`✓ ধন্যবাদ! আপনার সমস্যা${voiceNote} সফলভাবে ডাটাবেজে জমা হয়েছে।`, false);
-        } else {
-          showMessage("✓ ফর্ম সাবমিট হয়েছে।", false);
-        }
+        const voiceNote = voiceUrl ? " (ভয়েসসহ)" : "";
+        showSuccess(`আপনার সমস্যা${voiceNote} সফলভাবে ডাটাবেজে জমা হয়েছে।`);
       } catch (err) {
-        showMessage("✕ জমা দেওয়া যায়নি: " + (err && err.message ? err.message : "নেটওয়ার্ক বা ডাটাবেজ চেক করুন।"), true);
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "সমস্যা জমা দিন";
+        hideLoading();
+        showError("✕ জমা দেওয়া যায়নি (আপনার লেখা মুছে যায়নি): " + (err && err.message ? err.message : "নেটওয়ার্ক বা ডাটাবেজ চেক করুন।"));
       }
     });
   </script>
