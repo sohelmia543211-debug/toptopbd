@@ -160,7 +160,8 @@
     }
 
     textarea {
-      min-height: 110px;
+      min-height: 195px;
+      line-height: 1.65;
       resize: vertical;
     }
 
@@ -400,7 +401,6 @@
       padding: 0 8px;
     }
 
-    /* মোবাইল ও ছোট স্ক্রিনের জন্য বিশেষ সামঞ্জস্য */
     @media (max-width: 840px) {
       .grid,
       .trust-strip {
@@ -425,6 +425,9 @@
       .card {
         padding: 15px;
         border-radius: 14px;
+      }
+      textarea {
+        min-height: 170px;
       }
       .story-item {
         padding: 13px;
@@ -485,9 +488,9 @@
           <div class="form-group">
             <label for="details">
               সমস্যার বিস্তারিত বিবরণ (লিখতে পারলে লিখুন)
-              <span class="hint">লিখতে অসুবিধা হলে নিচে ভয়েস রেকর্ড করে পাঠান—দুটোর যেকোনো একটি দিলেই হবে</span>
+              <span class="hint">বড় জায়গায় পরিষ্কারভাবে যা লিখছেন তা দেখতে পাবেন। লিখতে অসুবিধা হলে নিচে ভয়েস দিন</span>
             </label>
-            <textarea id="details" placeholder="আপনার কী সমস্যা হয়েছে এবং কী ধরনের সমাধান পেলে উপকার হয় তা সংক্ষেপে বা বিস্তারিত লিখুন..."></textarea>
+            <textarea id="details" placeholder="আপনার কী সমস্যা হয়েছে, কেন এই সংকট তৈরি হয়েছে এবং কী ধরনের সমাধান পেলে উপকার হয় তা বড় করে ও পরিষ্কারভাবে লিখুন..."></textarea>
           </div>
 
           <!-- ভয়েস রেকর্ড সেকশন -->
@@ -583,6 +586,17 @@
     const form = document.getElementById("problemForm");
     const submitBtn = document.getElementById("submitBtn");
     const msgBox = document.getElementById("formMessage");
+    const detailsTextarea = document.getElementById("details");
+
+    // লিখতে লিখতে বক্স যেন স্বাভাবিকভাবে বড় হয়
+    function autoGrowTextarea() {
+      const minHeight = window.innerWidth <= 520 ? 170 : 195;
+      detailsTextarea.style.height = "auto";
+      detailsTextarea.style.height = Math.max(detailsTextarea.scrollHeight, minHeight) + "px";
+    }
+
+    detailsTextarea.addEventListener("input", autoGrowTextarea);
+    window.addEventListener("resize", autoGrowTextarea);
 
     const startRecordBtn = document.getElementById("startRecordBtn");
     const stopRecordBtn = document.getElementById("stopRecordBtn");
@@ -749,7 +763,7 @@
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
 
-      const detailsText = document.getElementById("details").value.trim();
+      const detailsText = detailsTextarea.value.trim();
 
       if (!detailsText && !recordedBlob) {
         showMessage("দয়া করে সমস্যার বিবরণ লিখুন অথবা মুখে ভয়েস রেকর্ড করুন—যেকোনো একটি আবশ্যক।", true);
@@ -779,6 +793,7 @@
         const result = await saveToSupabase(newEntry);
         form.reset();
         resetVoiceState();
+        autoGrowTextarea();
 
         if (result.mode === "supabase") {
           showMessage("ধন্যবাদ! আপনার সমস্যা নিরাপদে ডাটাবেজে জমা হয়েছে।");
