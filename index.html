@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>নীরব সমস্যা | বাস্তব সমস্যা, কথা বলা ও সমাধানের চেষ্টা</title>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2957666275958135"
+     crossorigin="anonymous"></script>
+
   <style>
     :root {
       --bg: #f1f5f3;
@@ -88,6 +92,22 @@
       border-radius: 12px;
       font-size: 0.85rem;
       color: #f4fbf8;
+    }
+
+    .ad-slot-box {
+      background: var(--card);
+      border: 1px dashed #b8cdc4;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .ad-slot-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
     }
 
     .grid {
@@ -314,7 +334,6 @@
       cursor: not-allowed;
     }
 
-    /* স্থির ঘুরতে থাকা স্পিনার */
     .btn-spinner {
       width: 18px;
       height: 18px;
@@ -333,7 +352,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* সাবমিট চলার সময় নিচে ঘূর্ণায়মান লোডিং বক্স */
     .loading-banner {
       display: none;
       margin-top: 14px;
@@ -358,7 +376,6 @@
       animation: spin 0.85s linear infinite;
     }
 
-    /* বড় করে SUBMIT SUCCESS দেখানোর কার্ড */
     .success-showcase {
       display: none;
       margin-top: 16px;
@@ -384,6 +401,16 @@
       font-size: 0.96rem;
       font-weight: 600;
       color: #124d36;
+    }
+
+    .submit-ad-wrap {
+      display: none;
+      margin-top: 14px;
+      background: #f8fbfa;
+      border: 1px dashed #9fc3b6;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
     }
 
     .error-banner {
@@ -531,6 +558,11 @@
       </div>
     </header>
 
+    <div class="ad-slot-box" id="entryAdSlot">
+      <div class="ad-slot-label">বিজ্ঞাপন (AdSense রিভিউ সাপেক্ষে সক্রিয় হবে)</div>
+      <div id="entryAdContainer"></div>
+    </div>
+
     <div class="grid">
       <section class="card">
         <h2>আপনার সমস্যার কথা জানান</h2>
@@ -611,19 +643,21 @@
             <span id="submitBtnText">সমস্যা জমা দিন</span>
           </button>
 
-          <!-- সাবমিট চলাকালীন ঘুরতে থাকা অবস্থা -->
           <div class="loading-banner" id="loadingBanner" aria-live="polite">
             <span class="banner-spinner"></span>
             <span id="loadingText">তথ্য জমা দেওয়া হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</span>
           </div>
 
-          <!-- জমা শেষ হলে বড় করে SUBMIT SUCCESS দেখানোর বক্স -->
           <div class="success-showcase" id="successShowcase" role="status" aria-live="polite">
             <div class="success-big-text">✓ SUBMIT SUCCESS</div>
             <div class="success-sub-text" id="successSubText">আপনার সমস্যা সফলভাবে জমা হয়েছে।</div>
           </div>
 
-          <!-- কোনো সমস্যা হলে এরর মেসেজ -->
+          <div class="submit-ad-wrap" id="submitAdSlot">
+            <div class="ad-slot-label">সাবমিট পরবর্তী বিজ্ঞাপন স্লট (AdSense রিভিউ সাপেক্ষে সক্রিয় হবে)</div>
+            <div id="submitAdContainer"></div>
+          </div>
+
           <div class="error-banner" id="errorBanner" role="alert"></div>
         </form>
 
@@ -682,6 +716,7 @@
     const loadingText = document.getElementById("loadingText");
     const successShowcase = document.getElementById("successShowcase");
     const successSubText = document.getElementById("successSubText");
+    const submitAdSlot = document.getElementById("submitAdSlot");
     const errorBanner = document.getElementById("errorBanner");
     const detailsTextarea = document.getElementById("details");
 
@@ -828,6 +863,7 @@
     function clearStatusBoxes() {
       loadingBanner.style.display = "none";
       successShowcase.style.display = "none";
+      submitAdSlot.style.display = "none";
       errorBanner.style.display = "none";
     }
 
@@ -851,6 +887,7 @@
       clearStatusBoxes();
       successSubText.textContent = subText;
       successShowcase.style.display = "block";
+      submitAdSlot.style.display = "block";
       successShowcase.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
