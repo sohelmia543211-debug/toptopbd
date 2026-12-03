@@ -16,7 +16,10 @@
       --border: #d7e2dd;
       --danger: #b42318;
       --danger-bg: #fef3f2;
+      --danger-border: #f5b7b1;
       --success: #156747;
+      --success-bg: #e3f5ec;
+      --success-border: #8ad4b0;
       --warning-bg: #fff9e6;
       --warning-border: #f0c965;
     }
@@ -173,6 +176,12 @@
       margin-bottom: 14px;
     }
 
+    .voice-box.active-rec {
+      border-style: solid;
+      border-color: var(--danger);
+      background: #fff9f9;
+    }
+
     .voice-header {
       display: flex;
       justify-content: space-between;
@@ -190,7 +199,7 @@
 
     .timer {
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       background: #ffffff;
       border: 1px solid var(--border);
       padding: 3px 10px;
@@ -206,12 +215,12 @@
     }
 
     .btn-voice {
-      min-height: 42px;
+      min-height: 44px;
       padding: 9px 14px;
       border-radius: 10px;
       border: none;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 700;
       cursor: pointer;
       font-family: inherit;
       display: inline-flex;
@@ -239,18 +248,18 @@
     }
 
     .recording-dot {
-      width: 9px;
-      height: 9px;
-      background: #ff4d4f;
+      width: 10px;
+      height: 10px;
+      background: #ff2d2d;
       border-radius: 50%;
       display: inline-block;
-      animation: pulse 1s infinite;
+      animation: pulse 0.9s infinite;
     }
 
     @keyframes pulse {
-      0% { opacity: 1; }
-      50% { opacity: 0.25; }
-      100% { opacity: 1; }
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
     }
 
     .checkbox-group {
@@ -379,17 +388,21 @@
 
     .alert-box {
       display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
+      margin-top: 14px;
+      padding: 14px 15px;
       border-radius: 12px;
-      background: #e3f5ec;
+      background: var(--success-bg);
+      border: 1.5px solid var(--success-border);
       color: var(--success);
-      font-weight: 600;
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      word-break: break-word;
     }
 
     .alert-box.error {
       background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
       color: var(--danger);
     }
 
@@ -441,26 +454,25 @@
       <div class="badge">বাস্তব সমস্যা • কথা বলা ও সমাধানের চেষ্টা</div>
       <h1>নীরব সমস্যা</h1>
       <p>
-        অনেক বাস্তব সংকট মানুষ নীরবে চেপে রাখে। এখানে লিখে অথবা মুখে ভয়েস রেকর্ড করে আপনার সমস্যার কথা জানাতে পারেন—যাচাই সাপেক্ষে নিজের সামর্থ্যে অথবা অন্য কোনো মাধ্যম দিয়ে সমাধান করানোর চেষ্টা করা হয়।
+        অনেক বাস্তব সংকট মানুষ নীরবে চেপে রাখে। এখানে লিখে অথবা মুখে ভয়েস রেকর্ড করে আপনার সমস্যার কথা জানাতে পারেন—যাচাই সাপেক্ষে নিজের সামর্থ্যে অথবা অন্য কোনো মাধ্যম দিয়ে সমাধান করানোর চেষ্টা করা হয়।
       </p>
       <div class="trust-strip">
         <div class="trust-pill">🔒 আসল নাম ও ফোন নম্বর গোপন থাকে</div>
-        <div class="trust-pill">🎙️ লিখতে না পারলে মুখে ভয়েস দিন</div>
+        <div class="trust-pill">🎙️ লিখতে না পারলে মুখে ভয়েস দিন</div>
         <div class="trust-pill">🤝 সাধ্য বা অন্য মাধ্যমে সমাধানের চেষ্টা</div>
       </div>
     </header>
 
     <div class="grid">
-      <!-- সমস্যা জমা দেওয়ার ফর্ম -->
       <section class="card">
         <h2>আপনার সমস্যার কথা জানান</h2>
-        <p class="sub">যাচাইয়ের সুবিধার জন্য আপনার আসল নাম দিন। সাইটে জমা দেওয়া কোনো তালিকা প্রকাশ করা হয় না।</p>
+        <p class="sub">যাচাইয়ের সুবিধার জন্য আপনার আসল নাম দিন। সাইটে জমা দেওয়া কোনো তালিকা প্রকাশ করা হয় না।</p>
 
         <form id="problemForm">
           <div class="form-group">
             <label for="realName">
               আপনার আসল নাম *
-              <span class="hint">শুধু যাচাইয়ের জন্য; ওয়েবসাইটে প্রকাশ করা হবে না</span>
+              <span class="hint">শুধু যাচাইয়ের জন্য; ওয়েবসাইটে প্রকাশ করা হবে না</span>
             </label>
             <input type="text" id="realName" placeholder="আপনার পূর্ণ আসল নাম লিখুন" required />
           </div>
@@ -479,7 +491,7 @@
             <label for="category">সমস্যার ধরন</label>
             <select id="category">
               <option value="চিকিৎসা ও সংকট">চিকিৎসা ও সংকট</option>
-              <option value="পড়াশোনা ও কাজ">পড়াশোনা ও কাজ</option>
+              <option value="পড়াশোনা ও কাজ">পড়াশোনা ও কাজ</option>
               <option value="পারিবারিক ও সংসার">পারিবারিক ও সংসার</option>
               <option value="অন্যান্য বাস্তব সমস্যা">অন্যান্য বাস্তব সমস্যা</option>
             </select>
@@ -488,13 +500,12 @@
           <div class="form-group">
             <label for="details">
               সমস্যার বিস্তারিত বিবরণ (লিখতে পারলে লিখুন)
-              <span class="hint">বড় জায়গায় পরিষ্কারভাবে যা লিখছেন তা দেখতে পাবেন। লিখতে অসুবিধা হলে নিচে ভয়েস দিন</span>
+              <span class="hint">বড় জায়গায় পরিষ্কারভাবে যা লিখছেন তা দেখতে পাবেন। লিখতে অসুবিধা হলে নিচে ভয়েস দিন</span>
             </label>
-            <textarea id="details" placeholder="আপনার কী সমস্যা হয়েছে, কেন এই সংকট তৈরি হয়েছে এবং কী ধরনের সমাধান পেলে উপকার হয় তা বড় করে ও পরিষ্কারভাবে লিখুন..."></textarea>
+            <textarea id="details" placeholder="আপনার কী সমস্যা হয়েছে, কেন এই সংকট তৈরি হয়েছে এবং কী ধরনের সমাধান পেলে উপকার হয় তা বড় করে ও পরিষ্কারভাবে লিখুন..."></textarea>
           </div>
 
-          <!-- ভয়েস রেকর্ড সেকশন -->
-          <div class="voice-box">
+          <div class="voice-box" id="voiceBox">
             <div class="voice-header">
               <span class="voice-title">🎙️ লিখতে না পারলে মুখে বলুন (সর্বোচ্চ ১ মিনিট)</span>
               <span class="timer" id="voiceTimer">০০:০০ / ০১:০০</span>
@@ -503,71 +514,67 @@
               নিচের বাটনে চেপে আপনার সমস্যার কথা পরিষ্কারভাবে বলুন। বলা শেষ হলে বন্ধ বাটনে চাপুন।
             </p>
             <div class="voice-controls">
-              <button type="button" class="btn-voice btn-record" id="startRecordBtn">● ভয়েস রেকর্ড শুরু করুন</button>
+              <button type="button" class="btn-voice btn-record" id="startRecordBtn">● ভয়েস রেকর্ড শুরু করুন</button>
               <button type="button" class="btn-voice btn-stop" id="stopRecordBtn">■ রেকর্ড বন্ধ করুন</button>
               <button type="button" class="btn-voice btn-clear" id="clearRecordBtn">✕ মুছে আবার বলুন</button>
             </div>
             <div id="voicePreviewWrap" style="display: none; margin-top: 10px;">
               <audio id="voicePreview" controls></audio>
             </div>
-            <p id="voiceStatusText" style="font-size: 0.84rem; color: var(--primary); margin-top: 8px; font-weight: 600;"></p>
+            <p id="voiceStatusText" style="font-size: 0.84rem; color: var(--primary); margin-top: 8px; font-weight: 700;"></p>
           </div>
 
-          <!-- বাধ্যতামূলক যাচাই ও গোপনীয়তার সম্মতি -->
           <div class="checkbox-group">
             <input type="checkbox" id="consent" required />
             <label for="consent">
-              আমি নিশ্চিত করছি যে আমার দেওয়া তথ্য সত্য। প্রয়োজনে যাচাইয়ের জন্য আমার সাথে যোগাযোগ করা যেতে পারে এবং আমার অনুমতি ও পরিচয় গোপন রাখা ছাড়া কোনো তথ্য প্রকাশ করা হবে না।
+              আমি নিশ্চিত করছি যে আমার দেওয়া তথ্য সত্য। প্রয়োজনে যাচাইয়ের জন্য আমার সাথে যোগাযোগ করা যেতে পারে এবং আমার অনুমতি ও পরিচয় গোপন রাখা ছাড়া কোনো তথ্য প্রকাশ করা হবে না।
             </label>
           </div>
 
-          <!-- আলাদা অনুমতি: ফোনে কথা বলা এবং টিকটক বা ফেসবুকে গল্প প্রকাশ -->
           <div class="checkbox-group optional-share">
             <input type="checkbox" id="sharePermission" />
             <label for="sharePermission">
-              আমি আমার সমস্যা আপনার সাথে ফোনে শেয়ার করতে চাই—এবং আপনার অনুমতি সাপেক্ষে আমার গল্প বা কথা টিকটক বা ফেসবুকে প্রকাশ করা হলে আমার আপত্তি নেই। (এতে টিক দিলে ফোনে কথা বলার জন্য অগ্রাধিকার পাওয়া যেতে পারে)
+              আমি আমার সমস্যা আপনার সাথে ফোনে শেয়ার করতে চাই—এবং আপনার অনুমতি সাপেক্ষে আমার গল্প বা কথা টিকটক বা ফেসবুকে প্রকাশ করা হলে আমার আপত্তি নেই। (এতে টিক দিলে ফোনে কথা বলার জন্য অগ্রাধিকার পাওয়া যেতে পারে)
             </label>
           </div>
 
           <button type="submit" class="btn-submit" id="submitBtn">সমস্যা জমা দিন</button>
-          <div class="alert-box" id="formMessage"></div>
+          <div class="alert-box" id="formMessage" role="alert"></div>
         </form>
 
         <div class="notice">
-          <strong>গুরুত্বপূর্ণ কথা:</strong> সব সমস্যার সমাধান দেওয়া সম্ভব নয়; যাচাই ও সামর্থ্য অনুযায়ী নিজের উদ্যোগে অথবা অন্য কোনো মাধ্যম দিয়ে সমাধান করানোর চেষ্টা করা হয়।
+          <strong>গুরুত্বপূর্ণ কথা:</strong> সব সমস্যার সমাধান দেওয়া সম্ভব নয়; যাচাই ও সামর্থ্য অনুযায়ী নিজের উদ্যোগে অথবা অন্য কোনো মাধ্যম দিয়ে সমাধান করানোর চেষ্টা করা হয়।
         </div>
       </section>
 
-      <!-- নিয়ম ও গোপনীয়তা -->
       <section class="card">
-        <h2>আমাদের নিয়ম ও গোপনীয়তা</h2>
+        <h2>আমাদের নিয়ম ও গোপনীয়তা</h2>
         <p class="sub">বিশ্বাস, সম্মান ও নিরাপত্তাই এই প্ল্যাটফর্মের মূল ভিত্তি।</p>
         <ul class="rules">
-          <li><strong>তালিকা প্রকাশ করা হয় না:</strong> এখানে জমা দেওয়া কোনো সমস্যার তালিকা বা অন্য মানুষের তথ্য কেউ দেখতে পায় না—সব তথ্য শুধু যাচাইয়ের জন্য জমা থাকে।</li>
-          <li><strong>আসল নাম ও নম্বর গোপন:</strong> কারও আসল নাম, ফোন নম্বর বা ঠিকানা কখনো বাইরে প্রকাশ করা হয় না।</li>
-          <li><strong>আলাদা অনুমতি ছাড়া প্রকাশ নয়:</strong> ফোনে কথা বলা বা টিকটক/ফেসবুকে গল্প প্রকাশের জন্য আলাদা সম্মতি নেওয়া হয় এবং প্রয়োজন অনুযায়ী পরিচয় গোপন রাখা হয়।</li>
-          <li><strong>সমাধানের চেষ্টা:</strong> যেকোনো সমস্যার ক্ষেত্রে সাধ্য অনুযায়ী সমাধান করা হয় অথবা অন্য কোনো মাধ্যম দিয়ে সমাধান করানোর চেষ্টা করা হয়।</li>
+          <li><strong>তালিকা প্রকাশ করা হয় না:</strong> এখানে জমা দেওয়া কোনো সমস্যার তালিকা বা অন্য মানুষের তথ্য কেউ দেখতে পায় না—সব তথ্য শুধু যাচাইয়ের জন্য জমা থাকে।</li>
+          <li><strong>আসল নাম ও নম্বর গোপন:</strong> কারও আসল নাম, ফোন নম্বর বা ঠিকানা কখনো বাইরে প্রকাশ করা হয় না।</li>
+          <li><strong>আলাদা অনুমতি ছাড়া প্রকাশ নয়:</strong> ফোনে কথা বলা বা টিকটক/ফেসবুকে গল্প প্রকাশের জন্য আলাদা সম্মতি নেওয়া হয় এবং প্রয়োজন অনুযায়ী পরিচয় গোপন রাখা হয়।</li>
+          <li><strong>সমাধানের চেষ্টা:</strong> যেকোনো সমস্যার ক্ষেত্রে সাধ্য অনুযায়ী সমাধান করা হয় অথবা অন্য কোনো মাধ্যম দিয়ে সমাধান করানোর চেষ্টা করা হয়।</li>
         </ul>
       </section>
     </div>
 
-    <!-- যে সমস্যার সমাধান করা হয়েছে—শুধু তারই গল্প/আপডেট -->
     <section class="card">
-      <h2>সমাধান হওয়া সমস্যার গল্প</h2>
-      <p class="sub">যার সমস্যা যাচাই করে সমাধান করা হয়েছে, শুধু তাঁর অনুমতিপ্রাপ্ত সংক্ষিপ্ত গল্প নিচে দেখানো হলো।</p>
+      <h2>সমাধান হওয়া সমস্যার গল্প</h2>
+      <p class="sub">যার সমস্যা যাচাই করে সমাধান করা হয়েছে, শুধু তাঁর অনুমতিপ্রাপ্ত সংক্ষিপ্ত গল্প নিচে দেখানো হলো।</p>
 
       <div class="story-item">
         <div class="story-top">
           <span class="tag">বাস্তব সংকট • সমাধানের গল্প</span>
           <span class="status">সমাধান সম্পন্ন</span>
         </div>
-        <h3 style="font-size: 1.05rem; margin-bottom: 6px;">পরিবারের বয়স্ক সদস্যের নিয়মিত সংকটের সমাধান</h3>
+        <h3 style="font-size: 1.05rem; margin-bottom: 6px;">পরিবারের বয়স্ক সদস্যের নিয়মিত সংকটের সমাধান</h3>
         <p style="font-size: 0.92rem; color: var(--muted);">
-          অনুমতি নিয়ে পরিচয় গোপন রেখে মূল সমস্যা যাচাই করা হয় এবং সামর্থ্য ও সংশ্লিষ্ট মাধ্যমের সহায়তায় সংকটটির সমাধান করা হয়েছে।
+          অনুমতি নিয়ে পরিচয় গোপন রেখে মূল সমস্যা যাচাই করা হয় এবং সামর্থ্য ও সংশ্লিষ্ট মাধ্যমের সহায়তায় সংকটটির সমাধান করা হয়েছে।
         </p>
         <audio controls preload="none">
           <source src="" type="audio/mpeg" />
-          আপনার ব্রাউজার অডিও প্লেয়ার সমর্থন করছে না।
+          আপনার ব্রাউজার অডিও প্লেয়ার সমর্থন করছে না।
         </audio>
       </div>
     </section>
@@ -588,7 +595,6 @@
     const msgBox = document.getElementById("formMessage");
     const detailsTextarea = document.getElementById("details");
 
-    // লিখতে লিখতে বক্স যেন স্বাভাবিকভাবে বড় হয়
     function autoGrowTextarea() {
       const minHeight = window.innerWidth <= 520 ? 170 : 195;
       detailsTextarea.style.height = "auto";
@@ -598,6 +604,7 @@
     detailsTextarea.addEventListener("input", autoGrowTextarea);
     window.addEventListener("resize", autoGrowTextarea);
 
+    const voiceBox = document.getElementById("voiceBox");
     const startRecordBtn = document.getElementById("startRecordBtn");
     const stopRecordBtn = document.getElementById("stopRecordBtn");
     const clearRecordBtn = document.getElementById("clearRecordBtn");
@@ -634,28 +641,37 @@
       audioChunks = [];
       secondsElapsed = 0;
       updateTimerDisplay(0);
+      voiceBox.classList.remove("active-rec");
       voicePreview.src = "";
       voicePreviewWrap.style.display = "none";
       clearRecordBtn.style.display = "none";
       stopRecordBtn.style.display = "none";
       startRecordBtn.style.display = "inline-flex";
+      voiceStatusText.style.color = "var(--primary)";
       voiceStatusText.textContent = "";
     }
 
     startRecordBtn.addEventListener("click", async () => {
       try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error("এই ব্রাউজারে মাইক্রোফোন রেকর্ডিং সমর্থন করছে না।");
+        }
+
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         audioChunks = [];
         recordedBlob = null;
 
-        const options = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
-          ? { mimeType: "audio/webm;codecs=opus", audioBitsPerSecond: 24000 }
-          : { audioBitsPerSecond: 24000 };
+        let options = { audioBitsPerSecond: 24000 };
+        if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
+          options.mimeType = "audio/webm;codecs=opus";
+        } else if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported("audio/mp4")) {
+          options.mimeType = "audio/mp4";
+        }
 
         mediaRecorder = new MediaRecorder(stream, options);
 
         mediaRecorder.ondataavailable = (event) => {
-          if (event.data.size > 0) {
+          if (event.data && event.data.size > 0) {
             audioChunks.push(event.data);
           }
         };
@@ -663,8 +679,18 @@
         mediaRecorder.onstop = () => {
           stream.getTracks().forEach((track) => track.stop());
           clearInterval(timerInterval);
+          voiceBox.classList.remove("active-rec");
 
-          recordedBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          const mimeType = mediaRecorder.mimeType || (audioChunks[0] && audioChunks[0].type) || "audio/webm";
+          recordedBlob = new Blob(audioChunks, { type: mimeType });
+
+          if (!recordedBlob || recordedBlob.size === 0) {
+            resetVoiceState();
+            voiceStatusText.style.color = "var(--danger)";
+            voiceStatusText.textContent = "✕ ভয়েস রেকর্ড হয়নি। আবার চেষ্টা করুন বা নিচে লিখে জানান।";
+            return;
+          }
+
           if (recordedUrl) URL.revokeObjectURL(recordedUrl);
           recordedUrl = URL.createObjectURL(recordedBlob);
 
@@ -673,16 +699,19 @@
           stopRecordBtn.style.display = "none";
           startRecordBtn.style.display = "none";
           clearRecordBtn.style.display = "inline-flex";
-          voiceStatusText.innerHTML = "✓ ভয়েস রেকর্ড সম্পন্ন হয়েছে। নিচে শুনে নিশ্চিত হতে পারেন।";
+          voiceStatusText.style.color = "var(--success)";
+          voiceStatusText.textContent = `✓ ভয়েস রেকর্ড হয়েছে (${toBanglaDigits(Math.max(1, secondsElapsed))} সেকেন্ড)। নিচে শুনে দেখতে পারেন।`;
         };
 
-        mediaRecorder.start();
+        mediaRecorder.start(250);
         secondsElapsed = 0;
         updateTimerDisplay(0);
+        voiceBox.classList.add("active-rec");
         startRecordBtn.style.display = "none";
         clearRecordBtn.style.display = "none";
         stopRecordBtn.style.display = "inline-flex";
-        voiceStatusText.innerHTML = '<span class="recording-dot"></span> রেকর্ড চলছে... আপনার সমস্যার কথা বলুন';
+        voiceStatusText.style.color = "var(--danger)";
+        voiceStatusText.innerHTML = '<span class="recording-dot"></span> রেকর্ড হচ্ছে... স্পষ্টভাবে কথা বলুন';
 
         timerInterval = setInterval(() => {
           secondsElapsed += 1;
@@ -692,7 +721,7 @@
           }
         }, 1000);
       } catch (err) {
-        showMessage("মাইক্রোফোন চালু করা যায়নি। ব্রাউজারে মাইক্রোফোনের অনুমতি দিন অথবা নিচে লিখে জানান।", true);
+        showMessage("মাইক্রোফোন চালু করা যায়নি: " + (err && err.message ? err.message : "ব্রাউজারে মাইক্রোফোনের অনুমতি দিন অথবা নিচে লিখে জানান।"), true);
       }
     });
 
@@ -710,27 +739,31 @@
       msgBox.textContent = text;
       msgBox.className = isError ? "alert-box error" : "alert-box";
       msgBox.style.display = "block";
-      setTimeout(() => {
-        msgBox.style.display = "none";
-      }, 6500);
+      msgBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     async function uploadVoiceToSupabase(blob) {
-      if (!blob || !SUPABASE_URL || !SUPABASE_ANON_KEY) return "";
+      if (!blob) return "";
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+        throw new Error("Supabase সংযোগের তথ্য সম্পূর্ণ নয়।");
+      }
 
-      const fileName = `voice_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.webm`;
+      const ext = blob.type && blob.type.includes("mp4") ? "mp4" : "webm";
+      const fileName = `voice_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
       const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${fileName}`, {
         method: "POST",
         headers: {
           apikey: SUPABASE_ANON_KEY,
           Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          "Content-Type": blob.type || "audio/webm",
+          "Content-Type": blob.type || `audio/${ext}`,
         },
         body: blob,
       });
 
       if (!res.ok) {
-        throw new Error("ভয়েস ফাইল আপলোড করা যায়নি");
+        const errText = await res.text();
+        throw new Error("ভয়েস আপলোড হয়নি: " + (errText || `HTTP ${res.status}`));
       }
 
       return `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/${fileName}`;
@@ -754,7 +787,7 @@
 
       if (!response.ok) {
         const errText = await response.text();
-        throw new Error(errText || "ডাটাবেজে সেভ করা যায়নি");
+        throw new Error("ডাটাবেজে জমা হয়নি: " + (errText || `HTTP ${response.status}`));
       }
 
       return { mode: "supabase" };
@@ -762,16 +795,22 @@
 
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
+      msgBox.style.display = "none";
+
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        showMessage("আগে ভয়েস রেকর্ড বন্ধ করুন, তারপর জমা দিন।", true);
+        return;
+      }
 
       const detailsText = detailsTextarea.value.trim();
 
       if (!detailsText && !recordedBlob) {
-        showMessage("দয়া করে সমস্যার বিবরণ লিখুন অথবা মুখে ভয়েস রেকর্ড করুন—যেকোনো একটি আবশ্যক।", true);
+        showMessage("দয়া করে সমস্যার বিবরণ লিখুন অথবা মুখে ভয়েস রেকর্ড করুন—যেকোনো একটি আবশ্যক।", true);
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "জমা দেওয়া হচ্ছে...";
+      submitBtn.textContent = recordedBlob ? "ভয়েস ও তথ্য জমা দেওয়া হচ্ছে..." : "তথ্য জমা দেওয়া হচ্ছে...";
 
       try {
         let voiceUrl = "";
@@ -791,17 +830,19 @@
         };
 
         const result = await saveToSupabase(newEntry);
+
         form.reset();
         resetVoiceState();
         autoGrowTextarea();
 
         if (result.mode === "supabase") {
-          showMessage("ধন্যবাদ! আপনার সমস্যা নিরাপদে ডাটাবেজে জমা হয়েছে।");
+          const voiceNote = voiceUrl ? " (ভয়েসসহ)" : "";
+          showMessage(`✓ ধন্যবাদ! আপনার সমস্যা${voiceNote} সফলভাবে ডাটাবেজে জমা হয়েছে।`, false);
         } else {
-          showMessage("ধন্যবাদ! ফর্ম সাবমিট হয়েছে।");
+          showMessage("✓ ফর্ম সাবমিট হয়েছে।", false);
         }
       } catch (err) {
-        showMessage("দুঃখিত, এই মুহূর্তে তথ্য পাঠানো যায়নি। পরে আবার চেষ্টা করুন।", true);
+        showMessage("✕ জমা দেওয়া যায়নি: " + (err && err.message ? err.message : "নেটওয়ার্ক বা ডাটাবেজ চেক করুন।"), true);
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "সমস্যা জমা দিন";
