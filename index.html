@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নীরব সমস্যা | বাস্তব সমস্যা, কথা বলা ও সমাধানের চেষ্টা</title>
+  <style>
+    :root {
+      --bg: #f1f5f3;
+      --card: #ffffff;
+      --text: #18222f;
+      --muted: #52606d;
+      --primary: #145342;
+      --primary-light: #1e6f59;
+      --accent: #e6f3ef;
+      --border: #d7e2dd;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --success: #156747;
+      --warning-bg: #fff9e6;
+      --warning-border: #f0c965;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 12px 44px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f3f32 0%, #1d6954 100%);
+      color: #ffffff;
+      padding: 26px 18px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(15, 63, 50, 0.14);
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    header p {
+      color: #e6f4ef;
+      max-width: 740px;
+      font-size: 0.96rem;
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .trust-pill {
+      background: rgba(255, 255, 255, 0.13);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      color: #f4fbf8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: var(--primary);
+      line-height: 1.35;
+    }
+
+    .card p.sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 0.93rem;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+      display: block;
+      margin-top: 2px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fbfdfc;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(20, 83, 66, 0.1);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .voice-box {
+      background: #f6faf8;
+      border: 1.5px dashed #9fc3b6;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .voice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .voice-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.92rem;
+    }
+
+    .timer {
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: var(--text);
+    }
+
+    .voice-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn-voice {
+      min-height: 42px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1 1 auto;
+    }
+
+    .btn-record {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-stop {
+      background: var(--danger);
+      color: #ffffff;
+      display: none;
+    }
+
+    .btn-clear {
+      background: #eef2f1;
+      color: var(--text);
+      display: none;
+    }
+
+    .recording-dot {
+      width: 9px;
+      height: 9px;
+      background: #ff4d4f;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.25; }
+      100% { opacity: 1; }
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--accent);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .checkbox-group.optional-share {
+      background: #f4f8fb;
+      border: 1px solid #d5e3ee;
+    }
+
+    .checkbox-group input {
+      margin-top: 3px;
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .checkbox-group label {
+      margin: 0;
+      font-weight: 500;
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    button.btn-submit {
+      width: 100%;
+      min-height: 48px;
+      padding: 13px 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    button.btn-submit:hover:not(:disabled) {
+      opacity: 0.95;
+    }
+
+    button.btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .notice {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      color: #5c4709;
+      margin-top: 14px;
+    }
+
+    .story-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fbfdfc;
+    }
+
+    .story-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #e3f5ec;
+      color: var(--success);
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+      height: 40px;
+    }
+
+    ul.rules {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul.rules li {
+      margin-bottom: 10px;
+      padding-left: 20px;
+      position: relative;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    ul.rules li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .alert-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #e3f5ec;
+      color: var(--success);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .alert-box.error {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 22px;
+      padding: 0 8px;
+    }
+
+    /* মোবাইল ও ছোট স্ক্রিনের জন্য বিশেষ সামঞ্জস্য */
+    @media (max-width: 840px) {
+      .grid,
+      .trust-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 10px 10px 36px;
+      }
+      header {
+        padding: 20px 15px;
+        border-radius: 15px;
+      }
+      header h1 {
+        font-size: 1.5rem;
+      }
+      header p {
+        font-size: 0.92rem;
+      }
+      .card {
+        padding: 15px;
+        border-radius: 14px;
+      }
+      .story-item {
+        padding: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">বাস্তব সমস্যা • কথা বলা ও সমাধানের চেষ্টা</div>
+      <h1>নীরব সমস্যা</h1>
+      <p>
+        অনেক বাস্তব সংকট মানুষ নীরবে চেপে রাখে। এখানে লিখে অথবা মুখে ভয়েস রেকর্ড করে আপনার সমস্যার কথা জানাতে পারেন—যাচাই সাপেক্ষে নিজের সামর্থ্যে অথবা অন্য কোনো মাধ্যম দিয়ে সমাধান করানোর চেষ্টা করা হয়।
+      </p>
+      <div class="trust-strip">
+        <div class="trust-pill">🔒 আসল নাম ও ফোন নম্বর গোপন থাকে</div>
+        <div class="trust-pill">🎙️ লিখতে না পারলে মুখে ভয়েস দিন</div>
+        <div class="trust-pill">🤝 সাধ্য বা অন্য মাধ্যমে সমাধানের চেষ্টা</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- সমস্যা জমা দেওয়ার ফর্ম -->
+      <section class="card">
+        <h2>আপনার সমস্যার কথা জানান</h2>
+        <p class="sub">যাচাইয়ের সুবিধার জন্য আপনার আসল নাম দিন। সাইটে জমা দেওয়া কোনো তালিকা প্রকাশ করা হয় না।</p>
+
+        <form id="problemForm">
+          <div class="form-group">
+            <label for="realName">
+              আপনার আসল নাম *
+              <span class="hint">শুধু যাচাইয়ের জন্য; ওয়েবসাইটে প্রকাশ করা হবে না</span>
+            </label>
+            <input type="text" id="realName" placeholder="আপনার পূর্ণ আসল নাম লিখুন" required />
+          </div>
+
+          <div class="form-group">
+            <label for="location">জেলা ও থানা / এলাকা *</label>
+            <input type="text" id="location" placeholder="যেমন: নিজ এলাকা বা জেলা" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">মোবাইল নম্বর (শুধু যোগাযোগের জন্য) *</label>
+            <input type="tel" id="phone" placeholder="০১৭XXXXXXXX" required />
+          </div>
+
+          <div class="form-group">
+            <label for="category">সমস্যার ধরন</label>
+            <select id="category">
+              <option value="চিকিৎসা ও সংকট">চিকিৎসা ও সংকট</option>
+              <option value="পড়াশোনা ও কাজ">পড়াশোনা ও কাজ</option>
+              <option value="পারিবারিক ও সংসার">পারিবারিক ও সংসার</option>
+              <option value="অন্যান্য বাস্তব সমস্যা">অন্যান্য বাস্তব সমস্যা</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="details">
+              সমস্যার বিস্তারিত বিবরণ (লিখতে পারলে লিখুন)
+              <span class="hint">লিখতে অসুবিধা হলে নিচে ভয়েস রেকর্ড করে পাঠান—দুটোর যেকোনো একটি দিলেই হবে</span>
+            </label>
+            <textarea id="details" placeholder="আপনার কী সমস্যা হয়েছে এবং কী ধরনের সমাধান পেলে উপকার হয় তা সংক্ষেপে বা বিস্তারিত লিখুন..."></textarea>
+          </div>
+
+          <!-- ভয়েস রেকর্ড সেকশন -->
+          <div class="voice-box">
+            <div class="voice-header">
+              <span class="voice-title">🎙️ লিখতে না পারলে মুখে বলুন (সর্বোচ্চ ১ মিনিট)</span>
+              <span class="timer" id="voiceTimer">০০:০০ / ০১:০০</span>
+            </div>
+            <p style="font-size: 0.84rem; color: var(--muted);">
+              নিচের বাটনে চেপে আপনার সমস্যার কথা পরিষ্কারভাবে বলুন। বলা শেষ হলে বন্ধ বাটনে চাপুন।
+            </p>
+            <div class="voice-controls">
+              <button type="button" class="btn-voice btn-record" id="startRecordBtn">● ভয়েস রেকর্ড শুরু করুন</button>
+              <button type="button" class="btn-voice btn-stop" id="stopRecordBtn">■ রেকর্ড বন্ধ করুন</button>
+              <button type="button" class="btn-voice btn-clear" id="clearRecordBtn">✕ মুছে আবার বলুন</button>
+            </div>
+            <div id="voicePreviewWrap" style="display: none; margin-top: 10px;">
+              <audio id="voicePreview" controls></audio>
+            </div>
+            <p id="voiceStatusText" style="font-size: 0.84rem; color: var(--primary); margin-top: 8px; font-weight: 600;"></p>
+          </div>
+
+          <!-- বাধ্যতামূলক যাচাই ও গোপনীয়তার সম্মতি -->
+          <div class="checkbox-group">
+            <input type="checkbox" id="consent" required />
+            <label for="consent">
+              আমি নিশ্চিত করছি যে আমার দেওয়া তথ্য সত্য। প্রয়োজনে যাচাইয়ের জন্য আমার সাথে যোগাযোগ করা যেতে পারে এবং আমার অনুমতি ও পরিচয় গোপন রাখা ছাড়া কোনো তথ্য প্রকাশ করা হবে না।
+            </label>
+          </div>
+
+          <!-- আলাদা অনুমতি: ফোনে কথা বলা এবং টিকটক বা ফেসবুকে গল্প প্রকাশ -->
+          <div class="checkbox-group optional-share">
+            <input type="checkbox" id="sharePermission" />
+            <label for="sharePermission">
+              আমি আমার সমস্যা আপনার সাথে ফোনে শেয়ার করতে চাই—এবং আপনার অনুমতি সাপেক্ষে আমার গল্প বা কথা টিকটক বা ফেসবুকে প্রকাশ করা হলে আমার আপত্তি নেই। (এতে টিক দিলে ফোনে কথা বলার জন্য অগ্রাধিকার পাওয়া যেতে পারে)
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">সমস্যা জমা দিন</button>
+          <div class="alert-box" id="formMessage"></div>
+        </form>
+
+        <div class="notice">
+          <strong>গুরুত্বপূর্ণ কথা:</strong> সব সমস্যার সমাধান দেওয়া সম্ভব নয়; যাচাই ও সামর্থ্য অনুযায়ী নিজের উদ্যোগে অথবা অন্য কোনো মাধ্যম দিয়ে সমাধান করানোর চেষ্টা করা হয়।
+        </div>
+      </section>
+
+      <!-- নিয়ম ও গোপনীয়তা -->
+      <section class="card">
+        <h2>আমাদের নিয়ম ও গোপনীয়তা</h2>
+        <p class="sub">বিশ্বাস, সম্মান ও নিরাপত্তাই এই প্ল্যাটফর্মের মূল ভিত্তি।</p>
+        <ul class="rules">
+          <li><strong>তালিকা প্রকাশ করা হয় না:</strong> এখানে জমা দেওয়া কোনো সমস্যার তালিকা বা অন্য মানুষের তথ্য কেউ দেখতে পায় না—সব তথ্য শুধু যাচাইয়ের জন্য জমা থাকে।</li>
+          <li><strong>আসল নাম ও নম্বর গোপন:</strong> কারও আসল নাম, ফোন নম্বর বা ঠিকানা কখনো বাইরে প্রকাশ করা হয় না।</li>
+          <li><strong>আলাদা অনুমতি ছাড়া প্রকাশ নয়:</strong> ফোনে কথা বলা বা টিকটক/ফেসবুকে গল্প প্রকাশের জন্য আলাদা সম্মতি নেওয়া হয় এবং প্রয়োজন অনুযায়ী পরিচয় গোপন রাখা হয়।</li>
+          <li><strong>সমাধানের চেষ্টা:</strong> যেকোনো সমস্যার ক্ষেত্রে সাধ্য অনুযায়ী সমাধান করা হয় অথবা অন্য কোনো মাধ্যম দিয়ে সমাধান করানোর চেষ্টা করা হয়।</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- যে সমস্যার সমাধান করা হয়েছে—শুধু তারই গল্প/আপডেট -->
+    <section class="card">
+      <h2>সমাধান হওয়া সমস্যার গল্প</h2>
+      <p class="sub">যার সমস্যা যাচাই করে সমাধান করা হয়েছে, শুধু তাঁর অনুমতিপ্রাপ্ত সংক্ষিপ্ত গল্প নিচে দেখানো হলো।</p>
+
+      <div class="story-item">
+        <div class="story-top">
+          <span class="tag">বাস্তব সংকট • সমাধানের গল্প</span>
+          <span class="status">সমাধান সম্পন্ন</span>
+        </div>
+        <h3 style="font-size: 1.05rem; margin-bottom: 6px;">পরিবারের বয়স্ক সদস্যের নিয়মিত সংকটের সমাধান</h3>
+        <p style="font-size: 0.92rem; color: var(--muted);">
+          অনুমতি নিয়ে পরিচয় গোপন রেখে মূল সমস্যা যাচাই করা হয় এবং সামর্থ্য ও সংশ্লিষ্ট মাধ্যমের সহায়তায় সংকটটির সমাধান করা হয়েছে।
+        </p>
+        <audio controls preload="none">
+          <source src="" type="audio/mpeg" />
+          আপনার ব্রাউজার অডিও প্লেয়ার সমর্থন করছে না।
+        </audio>
+      </div>
+    </section>
+
+    <footer>
+      নীরব সমস্যা • বাস্তব সমস্যা, কথা বলা ও সমাধানের চেষ্টা
+    </footer>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://ivublhmewwqmkpoxizpf.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_gsKqecbzg4WtOlCO0GLPnA_n3axD0Gp";
+    const SUPABASE_TABLE = "problems";
+    const SUPABASE_BUCKET = "voice";
+
+    const form = document.getElementById("problemForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const msgBox = document.getElementById("formMessage");
+
+    const startRecordBtn = document.getElementById("startRecordBtn");
+    const stopRecordBtn = document.getElementById("stopRecordBtn");
+    const clearRecordBtn = document.getElementById("clearRecordBtn");
+    const voiceTimer = document.getElementById("voiceTimer");
+    const voicePreviewWrap = document.getElementById("voicePreviewWrap");
+    const voicePreview = document.getElementById("voicePreview");
+    const voiceStatusText = document.getElementById("voiceStatusText");
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recordedBlob = null;
+    let recordedUrl = null;
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    const MAX_SECONDS = 60;
+
+    function toBanglaDigits(num) {
+      const bn = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      return String(num).replace(/\d/g, (d) => bn[d]);
+    }
+
+    function updateTimerDisplay(sec) {
+      const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+      const ss = String(sec % 60).padStart(2, "0");
+      voiceTimer.textContent = `${toBanglaDigits(mm)}:${toBanglaDigits(ss)} / ০১:০০`;
+    }
+
+    function resetVoiceState() {
+      if (recordedUrl) {
+        URL.revokeObjectURL(recordedUrl);
+        recordedUrl = null;
+      }
+      recordedBlob = null;
+      audioChunks = [];
+      secondsElapsed = 0;
+      updateTimerDisplay(0);
+      voicePreview.src = "";
+      voicePreviewWrap.style.display = "none";
+      clearRecordBtn.style.display = "none";
+      stopRecordBtn.style.display = "none";
+      startRecordBtn.style.display = "inline-flex";
+      voiceStatusText.textContent = "";
+    }
+
+    startRecordBtn.addEventListener("click", async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        recordedBlob = null;
+
+        const options = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+          ? { mimeType: "audio/webm;codecs=opus", audioBitsPerSecond: 24000 }
+          : { audioBitsPerSecond: 24000 };
+
+        mediaRecorder = new MediaRecorder(stream, options);
+
+        mediaRecorder.ondataavailable = (event) => {
+          if (event.data.size > 0) {
+            audioChunks.push(event.data);
+          }
+        };
+
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach((track) => track.stop());
+          clearInterval(timerInterval);
+
+          recordedBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          if (recordedUrl) URL.revokeObjectURL(recordedUrl);
+          recordedUrl = URL.createObjectURL(recordedBlob);
+
+          voicePreview.src = recordedUrl;
+          voicePreviewWrap.style.display = "block";
+          stopRecordBtn.style.display = "none";
+          startRecordBtn.style.display = "none";
+          clearRecordBtn.style.display = "inline-flex";
+          voiceStatusText.innerHTML = "✓ ভয়েস রেকর্ড সম্পন্ন হয়েছে। নিচে শুনে নিশ্চিত হতে পারেন।";
+        };
+
+        mediaRecorder.start();
+        secondsElapsed = 0;
+        updateTimerDisplay(0);
+        startRecordBtn.style.display = "none";
+        clearRecordBtn.style.display = "none";
+        stopRecordBtn.style.display = "inline-flex";
+        voiceStatusText.innerHTML = '<span class="recording-dot"></span> রেকর্ড চলছে... আপনার সমস্যার কথা বলুন';
+
+        timerInterval = setInterval(() => {
+          secondsElapsed += 1;
+          updateTimerDisplay(secondsElapsed);
+          if (secondsElapsed >= MAX_SECONDS && mediaRecorder && mediaRecorder.state === "recording") {
+            mediaRecorder.stop();
+          }
+        }, 1000);
+      } catch (err) {
+        showMessage("মাইক্রোফোন চালু করা যায়নি। ব্রাউজারে মাইক্রোফোনের অনুমতি দিন অথবা নিচে লিখে জানান।", true);
+      }
+    });
+
+    stopRecordBtn.addEventListener("click", () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+      }
+    });
+
+    clearRecordBtn.addEventListener("click", () => {
+      resetVoiceState();
+    });
+
+    function showMessage(text, isError = false) {
+      msgBox.textContent = text;
+      msgBox.className = isError ? "alert-box error" : "alert-box";
+      msgBox.style.display = "block";
+      setTimeout(() => {
+        msgBox.style.display = "none";
+      }, 6500);
+    }
+
+    async function uploadVoiceToSupabase(blob) {
+      if (!blob || !SUPABASE_URL || !SUPABASE_ANON_KEY) return "";
+
+      const fileName = `voice_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.webm`;
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${fileName}`, {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          "Content-Type": blob.type || "audio/webm",
+        },
+        body: blob,
+      });
+
+      if (!res.ok) {
+        throw new Error("ভয়েস ফাইল আপলোড করা যায়নি");
+      }
+
+      return `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/${fileName}`;
+    }
+
+    async function saveToSupabase(payload) {
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+        return { mode: "local" };
+      }
+
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(errText || "ডাটাবেজে সেভ করা যায়নি");
+      }
+
+      return { mode: "supabase" };
+    }
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const detailsText = document.getElementById("details").value.trim();
+
+      if (!detailsText && !recordedBlob) {
+        showMessage("দয়া করে সমস্যার বিবরণ লিখুন অথবা মুখে ভয়েস রেকর্ড করুন—যেকোনো একটি আবশ্যক।", true);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "জমা দেওয়া হচ্ছে...";
+
+      try {
+        let voiceUrl = "";
+        if (recordedBlob) {
+          voiceUrl = await uploadVoiceToSupabase(recordedBlob);
+        }
+
+        const newEntry = {
+          real_name: document.getElementById("realName").value.trim(),
+          location: document.getElementById("location").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          category: document.getElementById("category").value,
+          details: detailsText,
+          voice_url: voiceUrl,
+          consent: document.getElementById("consent").checked,
+          call_and_social_share_consent: document.getElementById("sharePermission").checked,
+        };
+
+        const result = await saveToSupabase(newEntry);
+        form.reset();
+        resetVoiceState();
+
+        if (result.mode === "supabase") {
+          showMessage("ধন্যবাদ! আপনার সমস্যা নিরাপদে ডাটাবেজে জমা হয়েছে।");
+        } else {
+          showMessage("ধন্যবাদ! ফর্ম সাবমিট হয়েছে।");
+        }
+      } catch (err) {
+        showMessage("দুঃখিত, এই মুহূর্তে তথ্য পাঠানো যায়নি। পরে আবার চেষ্টা করুন।", true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "সমস্যা জমা দিন";
+      }
+    });
+  </script>
+</body>
+</html>
